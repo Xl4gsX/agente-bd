@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AgenteBD - Modelado de datos asistido</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <h1>AgenteBD</h1>
+        <p>Del requerimiento en lenguaje natural al script SQL</p>
+      </div>
+      <span id="llm-status" class="status">Modo local (reglas)</span>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>1. Requerimiento</h2>
+        </div>
+        <p class="hint">
+          Describe el dominio en espanol. El agente detecta entidades, atributos,
+          relaciones y reglas; despues pregunta lo que falte.
+        </p>
+        <textarea
+          id="requirement"
+          name="requirement"
+          rows="6"
+          placeholder="Ejemplo: Una biblioteca registra libros y socios. Cada socio puede pedir varios libros y cada libro puede prestarse a varios socios..."
+        ></textarea>
+        <div class="toolbar">
+          <button id="analyze" class="primary" type="button">Analizar</button>
+          <button id="reset" class="ghost" type="button">Reiniciar</button>
+          <label class="check">
+            <input id="use-llm" type="checkbox" />
+            Usar LLM si esta configurado
+          </label>
+        </div>
+        <p id="message" class="message"></p>
+      </section>
+
+      <section id="questions-panel" class="panel" hidden>
+        <div class="panel-head">
+          <h2>2. Preguntas del agente</h2>
+        </div>
+        <p class="hint">
+          Responde lo que puedas: cada respuesta convierte un supuesto en una
+          decision confirmada.
+        </p>
+        <form id="questions-form" onsubmit="return false;"></form>
+        <div class="toolbar">
+          <button id="send-answers" class="primary" type="button">
+            Aplicar respuestas
+          </button>
+        </div>
+      </section>
+
+      <section id="summary-panel" class="panel">
+        <div class="panel-head">
+          <h2>3. Resumen</h2>
+        </div>
+        <div id="summary" class="stats" hidden></div>
+      </section>
+
+      <section id="model-panel" class="panel" hidden>
+        <div class="panel-head">
+          <h2>Entidades</h2>
+        </div>
+        <div id="entities" class="cards"></div>
+        <h3>Relaciones</h3>
+        <div id="relations"></div>
+      </section>
+
+      <section id="logical-panel" class="panel" hidden>
+        <div class="panel-head">
+          <h2>Modelo relacional</h2>
+        </div>
+        <div id="logical"></div>
+      </section>
+
+      <section id="sql-panel" class="panel" hidden>
+        <div class="panel-head">
+          <h2>Script SQL</h2>
+          <button id="export" class="ghost" type="button" disabled>
+            Exportar archivos
+          </button>
+        </div>
+        <div id="sql-tabs" class="tabs"></div>
+        <pre id="sql-code" class="code"></pre>
+      </section>
+
+      <section id="validation-panel" class="panel" hidden>
+        <div class="panel-head">
+          <h2>Validacion</h2>
+        </div>
+        <div id="validation-summary" class="stats"></div>
+        <div id="findings"></div>
+        <h3>Rubrica estimada</h3>
+        <div id="rubric"></div>
+      </section>
+
+      <section id="trace-panel" class="panel" hidden>
+        <div class="panel-head">
+          <h2>Supuestos y trazabilidad</h2>
+        </div>
+        <h3>Supuestos a confirmar</h3>
+        <div id="assumptions"></div>
+        <h3>Decisiones del agente</h3>
+        <div id="trace"></div>
+      </section>
+
+      <section id="tutor-panel" class="panel" hidden>
+        <div class="panel-head">
+          <h2>Tutor socratico</h2>
+        </div>
+        <p class="hint">
+          Pregunta como llegar al modelo (requiere LLM configurado; en modo local
+          responde que no hay proveedor).
+        </p>
+        <div class="toolbar">
+          <input
+            id="tutor-question"
+            type="text"
+            placeholder="¿Por que se crea una tabla intermedia?"
+          />
+          <button id="ask" class="primary" type="button">Preguntar</button>
+        </div>
+        <p id="tutor-answer" class="message" hidden></p>
+      </section>
+
+      <section id="export-panel" class="panel" hidden>
+        <div class="panel-head">
+          <h2>Archivos generados</h2>
+        </div>
+        <div id="downloads" class="downloads"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="hint">
+        Propuesta automatica para uso academico: revisa el modelo, ejecuta el
+        script en tu motor y justifica tus decisiones.
+        <a href="/api/snapshot" target="_blank" rel="noopener">Ver JSON</a>
+      </p>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
