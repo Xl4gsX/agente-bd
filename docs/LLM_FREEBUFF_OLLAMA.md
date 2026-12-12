@@ -135,12 +135,12 @@ depende de su SDK: se conecta a un endpoint **compatible con OpenAI**.
 
 ### 3.2 Opción A: endpoint compatible alojado
 
-Si dispones de una clave `sk-fb-...` emitida por un servicio compatible con
-Freebuff, configura:
+Si dispones de una clave emitida por un servicio compatible con Freebuff,
+configura:
 
 ```powershell
 $env:LLM_PROVIDER = "freebuff"
-$env:LLM_API_KEY  = "sk-fb-..."
+$env:LLM_API_KEY  = "<TU_CLAVE_FREEBUFF>"
 $env:LLM_MODEL    = "freebuff/deepseek/deepseek-v4-flash"
 $env:LLM_BASE_URL = "https://open.freebuff.app/v1"
 $env:LLM_TIMEOUT  = "60"
@@ -154,7 +154,7 @@ pueden variar. Consulta la lista de modelos disponibles en tu proveedor:
 ```powershell
 Invoke-RestMethod `
   -Uri "https://open.freebuff.app/v1/models" `
-  -Headers @{ Authorization = "Bearer sk-fb-..." }
+  -Headers @{ Authorization = "Bearer <TU_CLAVE_FREEBUFF>" }
 ```
 
 ### 3.3 Opción B: gateway local compatible con OpenAI

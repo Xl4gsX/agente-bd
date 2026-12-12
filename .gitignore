@@ -3,6 +3,12 @@ __pycache__/
 *.pyo
 .env
 .env.*
+*.env
+secrets.*
+*.pem
+*.key
+*.p12
+*.pfx
 exports/
 *.sqlite
 *.db
